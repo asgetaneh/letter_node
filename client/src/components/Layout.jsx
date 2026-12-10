@@ -1,0 +1,78 @@
+import { useState } from 'react';
+import { Link, Outlet, useNavigate, useLocation } from 'react-router-dom';
+
+export default function Layout() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [openMenu, setOpenMenu] = useState('users'); // Default open menu
+
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const permissions = user.permissions || [];
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate('/login', { replace: true });
+  };
+
+  const toggleMenu = (menu) => {
+    setOpenMenu(openMenu === menu ? null : menu);
+  };
+
+  // Check if the current URL starts with /users (for highlighting the parent menu)
+  const isUserMenuActive = location.pathname.startsWith('/users') || location.pathname.startsWith('/roles') || location.pathname.startsWith('/permissions');
+
+  return (
+    <div className="app-layout">
+      <header className="topbar">
+        <div className="topbar-logo"><span>📁</span> Archive System</div>
+        <div className="topbar-user">
+          <span>{user.email}</span>
+          <button onClick={handleLogout} className="btn-logout">Logout</button>
+        </div>
+      </header>
+
+      <div className="main-body">
+        <aside className="sidebar">
+          <nav className="sidebar-nav">
+            <Link to="/dashboard" className={`nav-item ${location.pathname === '/dashboard' ? 'active' : ''}`}>
+              <span className="nav-icon">📊</span> Dashboard
+            </Link>
+
+            {/* USER MANAGEMENT DROPDOWN */}
+            {permissions.includes('user.read') && (
+              <div className="nav-group">
+                <div 
+                  className={`nav-group-title ${isUserMenuActive ? 'active-text' : ''}`} 
+                  onClick={() => toggleMenu('users')}
+                >
+                  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                    <span className="nav-icon">👥</span> User Management
+                  </div>
+                  <span>{openMenu === 'users' ? '▲' : '▼'}</span>
+                </div>
+
+                {openMenu === 'users' && (
+                  <div className="nav-submenu">
+                    <Link to="/users" className={`nav-item ${location.pathname === '/users' ? 'active' : ''}`}>
+                      Users
+                    </Link>
+                    <Link to="/roles" className={`nav-item ${location.pathname === '/roles' ? 'active' : ''}`}>
+                      Roles
+                    </Link>
+                    <Link to="/permissions" className={`nav-item ${location.pathname === '/permissions' ? 'active' : ''}`}>
+                      Permissions
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+          </nav>
+        </aside>
+
+        <main className="content-area">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
