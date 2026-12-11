@@ -13,6 +13,9 @@ export default function Layout() {
     localStorage.clear();
     navigate('/login', { replace: true });
   };
+  const canSeeUserManagement = 
+      permissions.includes('user.read') || 
+      permissions.includes('role.manage');
 
   const toggleMenu = (menu) => {
     setOpenMenu(openMenu === menu ? null : menu);
@@ -39,33 +42,32 @@ export default function Layout() {
             </Link>
 
             {/* USER MANAGEMENT DROPDOWN */}
-            {permissions.includes('user.read') && (
-              <div className="nav-group">
-                <div 
-                  className={`nav-group-title ${isUserMenuActive ? 'active-text' : ''}`} 
-                  onClick={() => toggleMenu('users')}
-                >
-                  <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                    <span className="nav-icon">👥</span> User Management
+               {canSeeUserManagement && (
+                <div className="nav-group">
+                  <div className="nav-group-title" onClick={() => toggleMenu('users')}>
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                      <span className="nav-icon">👥</span> User Management
+                    </div>
+                    <span>{openMenu === 'users' ? '▲' : '▼'}</span>
                   </div>
-                  <span>{openMenu === 'users' ? '▲' : '▼'}</span>
-                </div>
 
-                {openMenu === 'users' && (
-                  <div className="nav-submenu">
-                    <Link to="/users" className={`nav-item ${location.pathname === '/users' ? 'active' : ''}`}>
-                      Users
-                    </Link>
-                    <Link to="/roles" className={`nav-item ${location.pathname === '/roles' ? 'active' : ''}`}>
-                      Roles
-                    </Link>
-                    <Link to="/permissions" className={`nav-item ${location.pathname === '/permissions' ? 'active' : ''}`}>
-                      Permissions
-                    </Link>
-                  </div>
-                )}
-              </div>
-            )}
+                  {openMenu === 'users' && (
+                    <div className="nav-submenu">
+                      {/* Only show "Users" if they have user.read */}
+                      {permissions.includes('user.read') && (
+                        <Link to="/users" className="nav-item">Users</Link>
+                      )}
+                      {/* Only show "Roles" and "Permissions" if they have role.manage */}
+                      {permissions.includes('role.manage') && (
+                        <>
+                          <Link to="/roles" className="nav-item">Roles</Link>
+                          <Link to="/permissions" className="nav-item">Permissions</Link>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
           </nav>
         </aside>
 

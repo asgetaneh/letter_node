@@ -39,25 +39,27 @@ router.post('/login', async (req, res, next) => {
     if (!email || !password) {
       return res.status(400).json({ message: 'Email and password required' });
     }
-
-    const user = await User.findOne({ email: email.toLowerCase().trim() });
+    const user = await User.findOne({ email: email.toLowerCase().trim() }).populate('roles');
     if (!user) return res.status(401).json({ message: 'Invalid credentials' });
 
     console.log('User found:', user.email);       // ← Bug 3 fixed
 
     const valid = await bcrypt.compare(password, user.password);
     if (!valid) return res.status(401).json({ message: 'Invalid credentials' });
-
+        // 1. Calculate the permissions from the user's roles
+    const permissions = [
+        ...new Set(user.roles.flatMap(role => role.permissions || [])),
+      ];
     const token = jwt.sign(
-      { userId: user._id, role: user.roles },
+      { 
+        userId: user._id,
+        role: user.roles,
+        permissions: permissions
+       },
       process.env.JWT_SECRET,
       { expiresIn: '1h' }
     );
-        // Fetch the user's roles and extract permissions
-    const populatedUser = await User.findById(user._id).populate('roles');
-    const permissions = [
-      ...new Set(populatedUser.roles.flatMap(r => r.permissions || [])),
-    ];
+     
 
     res.json({ 
        token,
@@ -65,8 +67,9 @@ router.post('/login', async (req, res, next) => {
        user: { 
         id: user._id,
         email: user.email,
-        roles: populatedUser.roles.map(r => r.name),
-        permissions: permissions // <--- THIS IS CRUCIAL FOR THE SIDEBAR
+        fullName: user.fullName,
+        roles: user.roles.map(r => r.name),
+        permissions: permissions // <--- Add this!
          } });
   } catch (err) {
     next(err);
