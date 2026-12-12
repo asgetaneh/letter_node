@@ -21,6 +21,12 @@ app.get('/api/health', (req, res) => {
  app.use('/api/users', require('../routes/users'));
  app.use('/api/roles', require('../routes/roles'));
  app.use('/api/permissions', require('../routes/permissions'));
+ app.use('/api/offices', require('../routes/offices'));
+ app.use('/api/templates', require('../routes/templates'));
+ app.use('/uploads', express.static('uploads'));
+ app.use('/api/upload', require('../routes/upload'));
+ app.use('/api/dropdowns', require('../routes/dropdowns'));
+ app.use('/api/letters', require('../routes/letters'));
 
 // 404 handler
 app.use((req, res) => {

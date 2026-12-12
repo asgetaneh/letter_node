@@ -68,9 +68,39 @@ export default function Layout() {
                   )}
                 </div>
               )}
+
+              {/* OFFICE MANAGEMENT DROPDOWN */}
+               {canSeeUserManagement && (
+                <div className="nav-group">
+                  <div className="nav-group-title" onClick={() => toggleMenu('offices')}>
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                      <span className="nav-icon">👥</span> Office Management
+                    </div>
+                    <span>{openMenu === 'offices' ? '▲' : '▼'}</span>
+                  </div>
+                  {openMenu === 'offices' && (
+                    <div className="nav-submenu">
+                      {/* Only show "Users" if they have user.read */}
+                      {permissions.includes('user.read') && (
+                        <Link to="/offices" className="nav-item">Offices</Link>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+              
+              {permissions.includes('template.manage') && (
+                <div className="nav-group">
+                  <div className="nav-group-title"><span className="nav-icon">📝</span> Letter Management</div>
+                  <div className="nav-submenu">
+                    <Link to="/templates" className="nav-item">All Templates</Link>
+                    <Link to="/templates/new" className="nav-item">Build Template</Link>
+                    <Link to="/letters" className="nav-item">Sent Letters / Inbox</Link> {/* NEW */}
+                  </div>
+                </div>
+              )}
           </nav>
         </aside>
-
         <main className="content-area">
           <Outlet />
         </main>

@@ -7,6 +7,12 @@ import UsersPage from './pages/UsersPage';
 import RolesPage from './pages/RolesPage';
 import DashboardPage from './pages/DashboardPage'; // We'll create this next
 import PermissionsPage from './pages/PermissionsPage'; // We'll create this next
+import OfficesPage from './pages/OfficesPage'; // We'll create this next
+import TemplatesListPage from './pages/TemplatesListPage';
+import TemplateBuilderPage from './pages/TemplateBuilderPage'; // We'll create this next
+import LetterWriterPage from './pages/LetterWriterPage';
+import LettersListPage from './pages/LettersListPage'; // (We will build this next)
+import LetterViewPage from './pages/LetterViewPage';
 
 export default function App() {
   return (
@@ -30,8 +36,27 @@ export default function App() {
           <Route path="users" element={
             <ProtectedRoute requiredPermission="user.read"><UsersPage /></ProtectedRoute>
           } />
-          
-          
+          <Route path="users" element={
+            <ProtectedRoute requiredPermission="user.read"><UsersPage /></ProtectedRoute>
+          } />
+          <Route path="offices" element={
+            <ProtectedRoute requiredPermission="user.read"><OfficesPage /></ProtectedRoute>
+          } />
+          <Route path="templates" element={
+            <ProtectedRoute requiredPermission="template.manage">
+              <TemplatesListPage />
+            </ProtectedRoute>
+          } />
+          <Route path="templates/new" element={
+            <ProtectedRoute requiredPermission="template.manage"><TemplateBuilderPage /></ProtectedRoute>
+          } />
+          <Route path="templates/edit/:id" element={
+            <ProtectedRoute requiredPermission="template.manage"><TemplateBuilderPage /></ProtectedRoute>
+          } />
+         <Route path="letters/write/:templateId" element={<LetterWriterPage />} />
+        <Route path="letters" element={<LettersListPage />} />
+        <Route path="letters/view/:id" element={<LetterViewPage />} />
+                  
         </Route>
       </Routes>
     </BrowserRouter>

@@ -202,7 +202,7 @@ body, html, #root {
   border-radius: 9999px;
   font-size: 12px;
   font-weight: 500;
-  background: #226ccd;
+  background: #f1f2f4;
   color: #1e40af;
 }
 /* Submenu Styles */
@@ -249,3 +249,261 @@ body, html, #root {
 .btn-primary { background: #3b82f6; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
 .btn-secondary { background: #e2e8f0; color: #334155; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
 .btn-danger { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area, #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
+
+/* --- WORD-LIKE CANVAS STYLES --- */
+.word-canvas {
+  background: white;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin: 0 auto;
+  position: relative;
+  font-family: 'Times New Roman', Times, serif; /* Default letter font */
+}
+
+/* Hide the ugly form inputs */
+.word-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px dashed #cbd5e1; /* Only show a faint dotted line */
+  outline: none;
+  background: transparent;
+  padding: 4px 0;
+  color: #000;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.word-input:focus {
+  border-bottom: 1px solid #3b82f6; /* Highlight when typing */
+  background: #eff6ff;
+}
+
+.word-select {
+  width: 100%;
+  border: none;
+  border-bottom: 1px dashed #cbd5e1;
+  outline: none;
+  background: transparent;
+  padding: 4px 0;
+  color: #000;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  appearance: none; /* Removes default dropdown arrow styling */
+}
+
+.word-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.5;
+}
+
+/* Hide dotted lines when printing */
+@media print {
+  .word-input, .word-select { border-bottom: none; }
+}
+
+/* --- WORD PROCESSOR STYLES --- */
+.word-toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #1e293b;
+  color: white;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  position: sticky;
+  top: 10px;
+  z-index: 100;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.word-toolbar button, .word-toolbar select {
+  background: transparent;
+  color: white;
+  border: 1px solid #475569;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.word-toolbar button:hover {
+  background: #334155;
+}
+
+.word-canvas {
+  background: white;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin: 0 auto;
+  position: relative;
+  font-family: 'Times New Roman', Times, serif;
+  color: #000;
+}
+
+/* The editable areas */
+.editable-text {
+  outline: none;
+  min-height: 24px;
+  padding: 2px;
+  border-bottom: 1px dashed #cbd5e1;
+  transition: background 0.2s;
+}
+.editable-text:focus {
+  background: #eff6ff;
+  border-bottom: 1px solid #3b82f6;
+}
+.editable-text:empty:before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* Inline Select for Models (To/From) */
+.inline-select {
+  border: none;
+  border-bottom: 1px dashed #cbd5e1;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+  cursor: pointer;
+  padding: 2px;
+}
+
+@media print {
+  .word-toolbar { display: none; }
+  .editable-text { border-bottom: none !important; background: transparent !important; }
+  .inline-select { border-bottom: none; appearance: none; }
+}
+
+/* --- A4 CANVAS & WORD PROCESSOR --- */
+.word-editor-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #e2e8f0;
+  min-height: 100vh;
+  padding-bottom: 50px;
+}
+
+.word-toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  width: 100%;
+  max-width: 210mm;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.toolbar-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.toolbar-btn:hover { background: #f1f5f9; border-color: #e2e8f0; }
+.toolbar-btn.active { background: #e0e7ff; color: #3730a3; }
+
+.toolbar-select {
+  padding: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  color: #334155;
+  outline: none;
+  background: white;
+}
+
+/* The Paper */
+.a4-paper {
+  background: white;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  position: relative;
+  font-family: 'Times New Roman', Times, serif;
+  color: #000;
+}
+
+/* Editable Fields */
+.editable-area {
+  outline: none;
+  min-height: 24px;
+  padding: 4px;
+  border-bottom: 1px dashed #cbd5e1;
+  transition: all 0.2s;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.5;
+}
+.editable-area:focus { border-bottom: 1px solid #3b82f6; background: #f8fafc; }
+.editable-area:empty:before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+/* Inline Model Select */
+.inline-model-select {
+  border: none;
+  border-bottom: 1px dashed #cbd5e1;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  padding: 4px;
+}
+
+@media print {
+  .word-toolbar { display: none !important; }
+  .word-editor-container { background: white; padding: 0; }
+  .a4-paper { box-shadow: none; margin: 0; padding: 0; width: 100%; }
+  .editable-area { border-bottom: none !important; background: transparent !important; }
+  .inline-model-select { border-bottom: none; appearance: none; }
+}
